@@ -1,0 +1,84 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-006",
+  "summary": "Adopt wellmanifest/new-project 0.20.168",
+  "workstream": "governance",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-006/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    ".githooks/**",
+    ".governance/**",
+    "AGENTS.md",
+    "project/new-ticket.sh",
+    "scripts/install-agent-hosts.sh"
+  ],
+  "forbiddenPaths": ["project/ticket-*/user-*.md"],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "d57419d9dbb9956fb2d63426389044c3a54d9740",
+    "targetBranch": "main",
+    "outcome": "Adopt wellmanifest/new-project 0.20.168 (b7d2de9ad8d1e993262d99cd92d89dfede23a116) from 0.20.131.",
+    "nonGoals": [
+      "No GUI standard DSL or version changes in this governance ticket."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "standardAdoption": {
+      "sourceRepository": "wellmanifest/new-project",
+      "fromRevision": "3926cecf965cd03a39cc992aa40bf82ae2e97a13",
+      "toRevision": "b7d2de9ad8d1e993262d99cd92d89dfede23a116"
+    },
+    "budgets": {
+      "maxImplementationFiles": 5,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Upgrade managed governance files from 0.20.131 to 0.20.168 via Goal.",
+      "components": [
+        {
+          "name": "managed-governance-adoption",
+          "paths": [
+            ".githooks/**",
+            ".governance/**",
+            "AGENTS.md",
+            "project/new-ticket.sh",
+            "scripts/install-agent-hosts.sh"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert commit or PR to restore 0.20.131."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "./project/governance-check.sh --base origin/main",
+          "wellman check --root .",
+          "./project.sh check"
+        ],
+        "evidence": "All governance, wellman, and gui validation checks pass after 0.20.168 upgrade."
+      }
+    ]
+  }
+}
