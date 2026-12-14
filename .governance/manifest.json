@@ -52,6 +52,9 @@
           "app/**",
           "lib/**",
           "packages/**",
+          "schemas/**",
+          "scripts/**",
+          "standard/**",
           "test/**",
           "tests/**"
         ]
