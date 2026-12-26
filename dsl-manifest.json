@@ -1,111 +1,199 @@
 {
-  "$schema": "./schemas/gui-dsl.schema.v1.json",
-  "id": "wellmanifest/gui",
+  "$schema": "https://raw.githubusercontent.com/wellmanifest/dsl/c9b44856168e80a0738342d0551c0f2ff64012c2/schemas/dsl-manifest.schema.json",
+  "schema": "wellmanifest.dsl/manifest/v1",
+  "id": "wellmanifest.gui",
+  "name": "Universal GUI DSL & Verification Contract Standard",
   "version": "1.6.0",
-  "title": "Universal GUI DSL & Verification Contract Standard",
-  "status": "canonical",
-  "standardOwner": "wellmanifest",
-  "placement": {
-    "home": "wellmanifest",
-    "shape": "domain_pack",
-    "adopt": "wellmanifest/gui"
-  },
-  "grammar": {
-    "schema_ref": "subactor.adopt.wellmanifest-gui/v1",
-    "layout": {
-      "header_selector": ".item-section-toolbar",
-      "title_selector": ".panel-section-title",
-      "controls_selector": ".section-view-toolbar",
-      "add_button_selector": ".section-add-button",
-      "switch_selector": ".item-view-switch",
-      "footer_selector": ".infinite-scroll-footer"
-    },
-    "view_switch": {
-      "create_control_placement": "primary-button-left",
-      "create_icon": "plus",
-      "url_param": "view"
-    },
-    "interaction": {
-      "prepend": true,
-      "url_state_sync": true,
-      "svg_iconography_strict": true
+  "status": "stable",
+  "purpose": "Universal GUI layout, page-kind, visual budget, action-surface parity, and verification contract standard; legacy grammar/autogrammar/testql manifest is preserved at spec/gui-dsl.v1.json.",
+  "domain": "gui-verification-contracts",
+  "owners": [
+    {
+      "kind": "repository",
+      "id": "github:wellmanifest/gui",
+      "responsibilities": [
+        "semantics",
+        "validation",
+        "compatibility",
+        "security"
+      ]
     }
+  ],
+  "source": {
+    "repository": "https://github.com/wellmanifest/gui",
+    "path": "standard/gui.standard.v1.json",
+    "declaredVersion": "7",
+    "canonical": "json-ast",
+    "mediaType": "application/json",
+    "selectors": []
   },
-  "autogrammar": {
-    "rules": [
+  "ownedPaths": [
+    "dsl-manifest.json",
+    "standard/**",
+    "schemas/**",
+    "spec/**",
+    "examples/**",
+    "scripts/**",
+    "docs/**",
+    "tests/**",
+    "README.md"
+  ],
+  "artifacts": [
+    {
+      "path": "standard/gui.standard.v1.json",
+      "role": "normative-source",
+      "digest": "sha256:2c02b20f2b990761448fc021b8663b5b8e2ac19e50f052cf702fab133d67dec3"
+    },
+    {
+      "path": "spec/gui-dsl.v1.json",
+      "role": "documentation",
+      "digest": "sha256:d08a9540d03b8e86dac5f2f58603fa07981222b3670a7722fbd46d28b17d0ee1"
+    },
+    {
+      "path": "spec/autogrammar-gui.spec.json",
+      "role": "schema",
+      "digest": "sha256:d91791f122be9168b980de6b2565d31dfc362fcd963fefdbae40ef0d8adef120"
+    },
+    {
+      "path": "schemas/gui-dsl.schema.json",
+      "role": "schema",
+      "digest": "sha256:60061e1b9f31a85fe522b4f41ee8c8dc1b097e4cb935b301ac6b22a7a78dc34f"
+    },
+    {
+      "path": "schemas/gui-dsl.schema.v1.json",
+      "role": "schema",
+      "digest": "sha256:0a60cdc0dbcb6e2562bdae4082837246a78d8f98ca380ffc22b3699c75859005"
+    },
+    {
+      "path": "schemas/gui-page.schema.json",
+      "role": "schema",
+      "digest": "sha256:b9acbb1e8b92b21285726c295ec3db13fe64dd3f1985e0bdbdf2209a25d113c7"
+    },
+    {
+      "path": "schemas/gui-page-compare.schema.json",
+      "role": "schema",
+      "digest": "sha256:4b9d5e6daca6e24f9d1f31a36577186fe0f32f8d3d975f9c31303207a24cdd93"
+    },
+    {
+      "path": "examples/panel.gui.json",
+      "role": "example",
+      "digest": "sha256:a9d3a20c9291d567c4671107c330416f7240c5b7119727e5c400146333a1f4b5"
+    },
+    {
+      "path": "examples/pages/observed-marketplace.page.json",
+      "role": "example",
+      "digest": "sha256:b62e84bd7589c5256ad7c6b3c50e8efcbf36345992d6b6b7594afbbb961154c9"
+    }
+  ],
+  "namespaces": [
+    {
+      "prefix": "wellmanifest.gui",
+      "uri": "https://wellmanifest.com/gui"
+    }
+  ],
+  "projections": [
+    {
+      "name": "json",
+      "mediaType": "application/json",
+      "direction": "bidirectional",
+      "lossless": true
+    },
+    {
+      "name": "autogrammar",
+      "mediaType": "application/json",
+      "direction": "from-canonical",
+      "lossless": false
+    }
+  ],
+  "lifecycle": {
+    "stability": "stable",
+    "compatibility": "semver",
+    "breaking": "major",
+    "additive": "minor",
+    "fix": "patch"
+  },
+  "semantics": {
+    "effectModel": "propose-only",
+    "unknownPolicy": "reject",
+    "authoritySchema": null
+  },
+  "llm": {
+    "mode": "none",
+    "requestSchemas": [],
+    "responseSchemas": [],
+    "naturalLanguage": "forbidden",
+    "sourceSchema": null,
+    "decisionProtocol": "none",
+    "modelAuthority": "none",
+    "strict": true
+  },
+  "documentation": {
+    "vocabularyKind": "documents",
+    "commandRoot": "docs",
+    "errorRoot": "docs/ERROR",
+    "criticalRoot": "docs/CRITICAL",
+    "commands": [],
+    "errorCodes": [],
+    "criticalCodes": []
+  },
+  "findingPolicy": {
+    "schema": "wellmanifest.dsl/findings/v1",
+    "requiredProducers": [
+      "wellmanifest.gui.validate"
+    ],
+    "securityProducers": [
+      "wellmanifest.gui.validate"
+    ],
+    "blockingSeverities": [
+      "critical"
+    ],
+    "requireEvaluable": true,
+    "blockUnresolvedSecurity": true
+  },
+  "publicationPolicy": {
+    "declaredTier": "review",
+    "deterministic": true,
+    "independentReview": true,
+    "externalAuthority": false,
+    "runtimeIsolation": false
+  },
+  "conformance": {
+    "levels": [
+      "manifest",
+      "contract"
+    ],
+    "commands": [
+      "./scripts/validate.sh"
+    ],
+    "validExamples": [
+      "examples/panel.gui.json",
+      "examples/pages/observed-marketplace.page.json"
+    ],
+    "invalidExamples": []
+  },
+  "mappings": [
+    {
+      "standard": "wellmanifest/dsl",
+      "version": "0.1.0-dev",
+      "relation": "implements",
+      "uri": "https://github.com/wellmanifest/dsl"
+    }
+  ],
+  "standardsLock": {
+    "schema": "wellmanifest.standards-lock/v1",
+    "entries": [
       {
-        "id": "RULE_SECTION_TOOLBAR",
-        "description": "Each panel section MUST begin with an .item-section-toolbar header container."
-      },
-      {
-        "id": "RULE_CREATE_PRIMARY_BUTTON_LEFT",
-        "description": "Create/add MUST be a primary .section-add-button to the left of .item-view-switch inside .section-view-toolbar; view-switch is presentation modes only."
-      },
-      {
-        "id": "RULE_URL_STATE_SYNC",
-        "description": "State changes MUST synchronize tab, section view, item_view, viewport and organization without page reload. Presentation MUST NOT be written to view=."
-      },
-      {
-        "id": "RULE_INLINE_SVG_ONLY",
-        "description": "Control icons MUST use inline SVG elements rather than raw Unicode/Emoji characters."
-      },
-      {
-        "id": "RULE_VIEWPORT_ITEM_VIEW",
-        "description": "viewport=tablet defaults to item_view=cards; viewport=pc defaults to table; compact viewports use a drawer and 100% width."
-      },
-      {
-        "id": "RULE_SUPPORT_RETIRED",
-        "description": "support MUST NOT appear as an organization-rail leaf or registry enum; tab=support aliases to tasks."
-      },
-      {
-        "id": "RULE_SITE_FOOTER",
-        "description": "Public and app chrome share one footer.footer; SPA #root MUST NOT receive a duplicate injected footer."
-      },
-      {
-        "id": "RULE_PAGE_KIND",
-        "description": "Public pages MUST declare wellmanifest.gui/page/v1 page.kind (landing|marketplace|article|form|auth|panel). Toolbar/Add-left rules apply only when kind=panel."
-      },
-      {
-        "id": "RULE_PAGE_KIND_MATCH",
-        "description": "Observed page.kind MUST match page.intentKind when intent is set (GUI-PAGE-KIND-001)."
-      },
-      {
-        "id": "RULE_VISUAL_BUDGET",
-        "description": "Observed font/color/size counts MUST stay within page_profiles[kind].visualBudgets."
-      },
-      {
-        "id": "RULE_ACTION_SURFACE_PARITY",
-        "description": "A visible action or shortcut MUST resolve through the same versioned action registry as dispatch; do not publish inert controls or separately authored copies."
-      },
-      {
-        "id": "RULE_INTERACTION_CAPABILITY_TRUTH",
-        "description": "Do not advertise keyboard, pointer, arrow, completion, or submit behavior unless the active input driver proves that capability."
-      },
-      {
-        "id": "RULE_RUNTIME_PROVENANCE_VISIBLE",
-        "description": "A runtime surface MUST NOT present an unknown, dirty, detached, or non-canonical source as the current released implementation."
-      },
-      {
-        "id": "RULE_OBSERVATION_CURRENCY",
-        "description": "Cached or mixed-source observations MUST NOT be labelled current without source identity, observation time, and explicit freshness."
+        "standard": "wellmanifest.dsl",
+        "version": "0.1.0-dev",
+        "repository": "https://github.com/wellmanifest/dsl",
+        "revision": "c9b44856168e80a0738342d0551c0f2ff64012c2",
+        "contracts": [
+          {
+            "ref": "https://wellmanifest.com/schemas/dsl-manifest/v1",
+            "digest": "sha256:e64b59c27c6ae20b7a889b03a33eddaab80c29d93492ac838bd6e06e6a74cf15"
+          }
+        ]
       }
-    ]
-  },
-  "testql": {
-    "suite_ref": "tests/testql/gui-standardization.testql",
-    "assertions": [
-      "GUI_ASSERT_VISIBLE .item-section-toolbar",
-      "GUI_ASSERT_VISIBLE .section-view-toolbar",
-      "GUI_ASSERT_VISIBLE .section-add-button",
-      "GUI_ASSERT_VISIBLE .item-view-switch",
-      "GUI_ASSERT_VISIBLE .infinite-scroll-footer",
-      "GUI_ASSERT_TEXT .panel-section-title",
-      "GUI_ASSERT_URL_PARAM tab",
-      "GUI_ASSERT_URL_PARAM view",
-      "GUI_ASSERT_URL_PARAM item_view",
-      "GUI_ASSERT_URL_PARAM viewport",
-      "GUI_ASSERT_VISIBLE .footer",
-      "GUI_ASSERT_VISIBLE #global-viewport"
     ]
   }
 }
