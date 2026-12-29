@@ -1,0 +1,55 @@
+{
+  "schema": "wellmanifest.gui/registry-frontend/v1",
+  "placement": {
+    "home": "dockuri",
+    "shape": "application",
+    "adopt": ["wellmanifest/gui", "wellmanifest/registry"]
+  },
+  "authority": "propose-only",
+  "grants_execution_authority": false,
+  "adopts": [
+    "wellmanifest/gui",
+    "wellmanifest/registry",
+    "wellmanifest/uriprocess",
+    "wellmanifest/jsonl"
+  ],
+  "registryRefs": [
+    {
+      "id": "fakturapp2-ui",
+      "sourceKind": "ui-component",
+      "projectionRef": "generated/ui-registry.json"
+    }
+  ],
+  "components": [
+    {
+      "id": "fakturapp2.invoice-form",
+      "uri": "urn:wellmanifest:ui:fakturapp2:invoice-form@1",
+      "definitionKind": "view",
+      "renderMode": "html",
+      "layoutEngine": "css-grid",
+      "runtimeRef": "urn:wellmanifest:runtime:web-shell@1",
+      "states": ["loading", "ready", "empty", "error"],
+      "events": ["invoice.draft.save", "invoice.preview.open"],
+      "cachePolicy": "org_scoped_read_only",
+      "adapterProtocols": ["rest_openapi", "uri_process"],
+      "operationKinds": ["read", "command"]
+    }
+  ],
+  "cascade": {
+    "layers": ["application", "component", "personalization-jsonl"],
+    "personalizationFormat": "wellmanifest.jsonl/v1",
+    "allowedOverrideScopes": ["data", "theme", "layout"],
+    "forbidsAuthorityOverrides": true,
+    "forbidsSecretLiterals": true
+  },
+  "parityMatrix": {
+    "locales": ["pl", "en", "de"],
+    "themes": ["white", "dark"],
+    "viewports": [
+      {"name": "mobile", "width": 375, "height": 812},
+      {"name": "pc", "width": 1440, "height": 900}
+    ],
+    "pixelTolerance": 0.02,
+    "criterion": "All four view states render cleanly across pl/en/de and white/dark without horizontal overflow."
+  }
+}

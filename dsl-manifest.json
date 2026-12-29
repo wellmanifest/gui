@@ -42,7 +42,7 @@
     {
       "path": "standard/gui.standard.v1.json",
       "role": "normative-source",
-      "digest": "sha256:2c02b20f2b990761448fc021b8663b5b8e2ac19e50f052cf702fab133d67dec3"
+      "digest": "sha256:f92c1b6afb42da750eea72d273e740520698e3c107b91b4db9fb7894c3c7ae19"
     },
     {
       "path": "spec/gui-dsl.v1.json",
@@ -83,6 +83,21 @@
       "path": "examples/pages/observed-marketplace.page.json",
       "role": "example",
       "digest": "sha256:b62e84bd7589c5256ad7c6b3c50e8efcbf36345992d6b6b7594afbbb961154c9"
+    },
+    {
+      "path": "schemas/gui-registry-frontend.schema.json",
+      "role": "schema",
+      "digest": "sha256:5ecf6852b3d99b5ffce1e2500e3e397cae0970d5c154ba24d8f1a389f9c72e28"
+    },
+    {
+      "path": "examples/registry-frontend-fakturapp2.gui.json",
+      "role": "example",
+      "digest": "sha256:b481c755058d5b1c8f7ece8146d491f475a628cdf500bd08b5d856b929d3fe09"
+    },
+    {
+      "path": "examples/registry-frontend-fabless.gui.json",
+      "role": "example",
+      "digest": "sha256:915de1f5ed08958e223fb0c69eb8f0b941605194dd67b00f4c1f8454f41ef840"
     }
   ],
   "namespaces": [
@@ -167,7 +182,9 @@
     ],
     "validExamples": [
       "examples/panel.gui.json",
-      "examples/pages/observed-marketplace.page.json"
+      "examples/pages/observed-marketplace.page.json",
+      "examples/registry-frontend-fakturapp2.gui.json",
+      "examples/registry-frontend-fabless.gui.json"
     ],
     "invalidExamples": []
   },
