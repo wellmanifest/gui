@@ -1,0 +1,52 @@
+{
+  "schema": "wellmanifest.gui/registry-frontend/v1",
+  "placement": {
+    "home": "dockuri",
+    "adopt": "wellmanifest/gui"
+  },
+  "authority": "propose-only",
+  "grants_execution_authority": false,
+  "adopts": [
+    "wellmanifest/gui",
+    "wellmanifest/registry",
+    "wellmanifest/uriprocess"
+  ],
+  "registryRefs": [
+    {
+      "id": "fabless-ui",
+      "sourceKind": "ui-component",
+      "projectionRef": "generated/fabless-ui-registry.json"
+    }
+  ],
+  "components": [
+    {
+      "id": "fabless.process-flow-canvas",
+      "uri": "urn:wellmanifest:ui:fabless:process-flow-canvas@1",
+      "definitionKind": "component",
+      "renderMode": "svg_document",
+      "layoutEngine": "svg",
+      "runtimeRef": "urn:wellmanifest:runtime:svg-host@1",
+      "states": ["loading", "ready", "empty", "error"],
+      "events": ["process.node.select"],
+      "cachePolicy": "none",
+      "adapterProtocols": ["uri_process"],
+      "operationKinds": ["read"]
+    }
+  ],
+  "cascade": {
+    "layers": ["application", "component", "personalization-jsonl"],
+    "personalizationFormat": "wellmanifest.jsonl/v1",
+    "allowedOverrideScopes": ["data", "theme", "layout"],
+    "forbidsAuthorityOverrides": true,
+    "forbidsSecretLiterals": true
+  },
+  "parityMatrix": {
+    "locales": ["en"],
+    "themes": ["white", "dark"],
+    "viewports": [
+      {"name": "desktop", "width": 1280, "height": 720}
+    ],
+    "pixelTolerance": 0.01,
+    "criterion": "SVG process nodes and labels remain legible and selectable across white and dark themes."
+  }
+}
