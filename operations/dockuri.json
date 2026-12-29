@@ -20,7 +20,97 @@
         "properties": {}
       },
       "outputSchema": {
-        "type": "object"
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "$id",
+          "id",
+          "version",
+          "status",
+          "updated",
+          "title",
+          "standardOwner",
+          "placement",
+          "authority",
+          "principles",
+          "page_kinds",
+          "page_profiles",
+          "url_query_contract",
+          "testql_contract"
+        ],
+        "properties": {
+          "schema": {"type": "string"},
+          "$id": {"type": "string"},
+          "id": {"type": "string"},
+          "version": {"type": "integer"},
+          "status": {"type": "string"},
+          "updated": {"type": "string"},
+          "title": {"type": "string"},
+          "standardOwner": {"type": "string"},
+          "placement": {
+            "type": "object",
+            "additionalProperties": {"type": ["string", "number", "boolean", "array", "object", "null"]}
+          },
+          "authority": {"type": "string"},
+          "principles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "name", "requirement"],
+              "properties": {
+                "id": {"type": "string"},
+                "name": {"type": "string"},
+                "requirement": {"type": "string"}
+              }
+            }
+          },
+          "page_kinds": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "page_profiles": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "role",
+                "family",
+                "requiredLandmarks",
+                "panelChromeRequired",
+                "visualBudgets",
+                "appliesPrinciples"
+              ],
+              "properties": {
+                "role": {"type": "string"},
+                "family": {"type": "string"},
+                "requiredLandmarks": {
+                  "type": "array",
+                  "items": {"type": "string"}
+                },
+                "panelChromeRequired": {"type": "boolean"},
+                "visualBudgets": {
+                  "type": "object",
+                  "additionalProperties": {"type": "integer"}
+                },
+                "appliesPrinciples": {
+                  "type": "array",
+                  "items": {"type": "string"}
+                }
+              }
+            }
+          },
+          "url_query_contract": {
+            "type": "object",
+            "additionalProperties": {"type": ["string", "number", "boolean", "array", "object", "null"]}
+          },
+          "testql_contract": {
+            "type": "object",
+            "additionalProperties": {"type": ["string", "number", "boolean", "array", "object", "null"]}
+          }
+        }
       }
     },
     {
@@ -40,7 +130,36 @@
         }
       },
       "outputSchema": {
-        "type": "object"
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "role",
+            "family",
+            "requiredLandmarks",
+            "panelChromeRequired",
+            "visualBudgets",
+            "appliesPrinciples"
+          ],
+          "properties": {
+            "role": {"type": "string"},
+            "family": {"type": "string"},
+            "requiredLandmarks": {
+              "type": "array",
+              "items": {"type": "string"}
+            },
+            "panelChromeRequired": {"type": "boolean"},
+            "visualBudgets": {
+              "type": "object",
+              "additionalProperties": {"type": "integer"}
+            },
+            "appliesPrinciples": {
+              "type": "array",
+              "items": {"type": "string"}
+            }
+          }
+        }
       }
     },
     {
@@ -82,7 +201,17 @@
         }
       },
       "outputSchema": {
-        "type": "array"
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["code", "severity", "message"],
+          "properties": {
+            "code": {"type": "string"},
+            "severity": {"type": "string", "enum": ["error", "warn", "warning", "info", "critical"]},
+            "message": {"type": "string"}
+          }
+        }
       }
     }
   ]

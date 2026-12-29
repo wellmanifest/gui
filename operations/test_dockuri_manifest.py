@@ -55,6 +55,48 @@ def _load_module_from_path(rel_path: str):
 
 
 class GuiDockuriManifestTests(unittest.TestCase):
+    def _assert_closed_schema(self, schema: object, path: str) -> None:
+        self.assertIsInstance(schema, dict, f"{path}: schema must be an object")
+        assert isinstance(schema, dict)
+        if "anyOf" in schema:
+            branches = schema["anyOf"]
+            self.assertIsInstance(branches, list, f"{path}.anyOf must be a list")
+            self.assertTrue(branches, f"{path}.anyOf must be non-empty")
+            for idx, branch in enumerate(branches):
+                self._assert_closed_schema(branch, f"{path}.anyOf[{idx}]")
+            return
+        if "oneOf" in schema:
+            branches = schema["oneOf"]
+            self.assertIsInstance(branches, list, f"{path}.oneOf must be a list")
+            self.assertTrue(branches, f"{path}.oneOf must be non-empty")
+            for idx, branch in enumerate(branches):
+                self._assert_closed_schema(branch, f"{path}.oneOf[{idx}]")
+            return
+
+        stype = schema.get("type")
+        if stype == "object":
+            additional = schema.get("additionalProperties")
+            self.assertIsNot(additional, True, f"{path}: additionalProperties=true is open")
+            props = schema.get("properties")
+            if isinstance(props, dict) and props:
+                for key, sub in props.items():
+                    self._assert_closed_schema(sub, f"{path}.properties.{key}")
+            else:
+                self.assertTrue(
+                    additional is False or (isinstance(additional, dict) and bool(additional)),
+                    f"{path}: object schema must declare closed properties or typed additionalProperties",
+                )
+            if isinstance(additional, dict):
+                self.assertTrue(additional, f"{path}: empty additionalProperties object is open")
+                if "type" in additional:
+                    self._assert_closed_schema(additional, f"{path}.additionalProperties")
+        elif stype == "array":
+            items = schema.get("items")
+            self.assertIsInstance(items, dict, f"{path}: array schema requires items object")
+            self._assert_closed_schema(items, f"{path}.items")
+        else:
+            self.assertIsNotNone(stype, f"{path}: schema must declare type or anyOf/oneOf")
+
     def test_manifest_is_closed_read_only_and_secret_free(self) -> None:
         raw_text = MANIFEST_PATH.read_text(encoding="utf-8")
         self.assertIsNone(SECRET_PATTERN.search(raw_text))
@@ -79,6 +121,7 @@ class GuiDockuriManifestTests(unittest.TestCase):
             self.assertTrue(set(op["effects"]).issubset({"pure", "read"}))
             self.assertEqual(op["inputSchema"]["type"], "object")
             self.assertIs(op["inputSchema"]["additionalProperties"], False)
+            self._assert_closed_schema(op["outputSchema"], f"{op['id']}.outputSchema")
 
     def test_all_four_runtime_refs_resolve_match_signatures_and_invoke(self) -> None:
         original_path = list(sys.path)
@@ -88,6 +131,7 @@ class GuiDockuriManifestTests(unittest.TestCase):
                 sys.path.insert(0, scripts_dir)
 
             manifest = _load_strict(MANIFEST_PATH)
+            ops_by_id = {op["id"]: op for op in manifest["operations"]}
             loaded_modules: dict[str, object] = {}
             resolved: dict[str, object] = {}
             for op in manifest["operations"]:
@@ -105,12 +149,17 @@ class GuiDockuriManifestTests(unittest.TestCase):
                 resolved[op["id"]] = target
 
             std = resolved["gui_load_standard"]()
-            self.assertIsInstance(std, dict)
-            self.assertIn("page_profiles", std)
+            std_schema = ops_by_id["gui_load_standard"]["outputSchema"]
+            self.assertEqual(set(std), set(std_schema["required"]))
+            for p_item in std["principles"]:
+                self.assertEqual(set(p_item), {"id", "name", "requirement"})
+            self.assertTrue(all(isinstance(k, str) for k in std["page_kinds"]))
 
             profiles = resolved["gui_page_profiles"](std)
-            self.assertIsInstance(profiles, dict)
+            prof_req = set(ops_by_id["gui_page_profiles"]["outputSchema"]["additionalProperties"]["required"])
             self.assertIn("article", profiles)
+            for profile in profiles.values():
+                self.assertEqual(set(profile), prof_req)
 
             kind = resolved["gui_infer_kind"](
                 "https://example.com/docs/guide",
@@ -125,8 +174,12 @@ class GuiDockuriManifestTests(unittest.TestCase):
                 "visual": {"budgets": {"fontFamilies": 1, "colors": 4, "fontSizes": 3}},
             }
             defects = resolved["gui_defects_for_page"](sample_page)
-            self.assertIsInstance(defects, list)
             self.assertGreater(len(defects), 0)
+            defect_schema = ops_by_id["gui_defects_for_page"]["outputSchema"]["items"]
+            severities = set(defect_schema["properties"]["severity"]["enum"])
+            for defect in defects:
+                self.assertEqual(set(defect), set(defect_schema["required"]))
+                self.assertIn(defect["severity"], severities)
         finally:
             sys.path[:] = original_path
 
