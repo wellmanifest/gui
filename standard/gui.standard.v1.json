@@ -188,6 +188,21 @@
       "id": "window-media-recording",
       "name": "Window media recording controls",
       "requirement": "Panels expose standardized recording controls (Play/Stop toggle on headers and window tools menus) for window or workspace WebM video capture, binding results to registered media URNs."
+    },
+    {
+      "id": "registry-driven-components",
+      "name": "Registry-driven UI components",
+      "requirement": "Declarative frontend profiles conforming to wellmanifest.gui/registry-frontend/v1 bind UI components to wellmanifest/registry ui-component projections via versioned URNs/URIs, declare explicit renderMode (html|svg_document|svg_image), layoutEngine, runtimeRef, cachePolicy, and all four required view states (loading|ready|empty|error), and keep grants_execution_authority=false."
+    },
+    {
+      "id": "declarative-jsonl-cascade",
+      "name": "Declarative JSONL personalization cascade",
+      "requirement": "Overrides flow strictly across application -> component -> personalization-jsonl (wellmanifest.jsonl/v1) and are restricted to data, theme, and layout scopes only. Personalization layers MUST NOT override authority, permissions, or security policy and MUST NOT contain secret literals."
+    },
+    {
+      "id": "explicit-visual-parity",
+      "name": "Explicit visual parity matrix",
+      "requirement": "Registry-frontend profiles declare explicit locales, themes, viewport dimensions, pixelTolerance (<= 0.1), and a concrete pass/fail criterion for reproducible parity verification."
     }
   ],
   "page_kinds": ["landing", "marketplace", "article", "form", "auth", "panel", "unknown"],
