@@ -1,0 +1,89 @@
+{
+  "schema": "wellmanifest.dockuri/manifest/v1",
+  "app": "wellmanifest-gui",
+  "repository": "https://github.com/wellmanifest/gui",
+  "authority": "catalog_only_no_execution_grant",
+  "grants_execution_authority": false,
+  "operations": [
+    {
+      "id": "gui_load_standard",
+      "name": "gui_load_standard",
+      "uri": "proc://wellmanifest-gui/standard/load/v1",
+      "desc": "Load the wellmanifest/gui page standard JSON definition read-only.",
+      "effects": ["read"],
+      "runtimeRef": "scripts/gui_page.py:load_standard",
+      "tags": ["gui", "standard", "read"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {}
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "gui_page_profiles",
+      "name": "gui_page_profiles",
+      "uri": "proc://wellmanifest-gui/profiles/list/v1",
+      "desc": "Return page profiles declared by the wellmanifest/gui standard.",
+      "effects": ["pure"],
+      "runtimeRef": "scripts/gui_page.py:page_profiles",
+      "tags": ["gui", "profiles", "pure"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {
+          "standard": {"type": ["object", "null"]}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "gui_infer_kind",
+      "name": "gui_infer_kind",
+      "uri": "proc://wellmanifest-gui/page/infer-kind/v1",
+      "desc": "Infer canonical GUI page kind from URL, title, and landmark structure.",
+      "effects": ["pure"],
+      "runtimeRef": "scripts/gui_page.py:infer_kind",
+      "tags": ["gui", "page", "infer"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["url", "title", "structure"],
+        "properties": {
+          "url": {"type": "string"},
+          "title": {"type": "string"},
+          "structure": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "string"
+      }
+    },
+    {
+      "id": "gui_defects_for_page",
+      "name": "gui_defects_for_page",
+      "uri": "proc://wellmanifest-gui/page/defects/v1",
+      "desc": "Evaluate a GUI page snapshot and return deterministic structural/visual defects.",
+      "effects": ["pure"],
+      "runtimeRef": "scripts/gui_page.py:defects_for_page",
+      "tags": ["gui", "page", "defects"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["page"],
+        "properties": {
+          "page": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "array"
+      }
+    }
+  ]
+}
