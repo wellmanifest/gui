@@ -11,6 +11,7 @@ fail() { echo "GUI-VALIDATE-001: $*" >&2; exit 1; }
 [[ -f standard/gui.standard.v1.json ]] || fail "standard missing"
 [[ -f schemas/gui-dsl.schema.json ]] || fail "schema missing"
 [[ -f schemas/gui-page.schema.json ]] || fail "page schema missing"
+[[ -f schemas/gui-registry-frontend.schema.json ]] || fail "registry-frontend schema missing"
 [[ -f examples/panel.gui.json ]] || fail "example missing"
 [[ -f examples/pages/observed-marketplace.page.json ]] || fail "page example missing"
 
@@ -23,6 +24,7 @@ version = (root / "VERSION").read_text().strip()
 standard = json.loads((root / "standard/gui.standard.v1.json").read_text())
 schema = json.loads((root / "schemas/gui-dsl.schema.json").read_text())
 page_schema = json.loads((root / "schemas/gui-page.schema.json").read_text())
+registry_frontend_schema = json.loads((root / "schemas/gui-registry-frontend.schema.json").read_text())
 example = json.loads((root / "examples/panel.gui.json").read_text())
 
 assert version == "1.6.0", version
@@ -32,6 +34,9 @@ assert standard.get("placement", {}).get("shape") == "domain_pack"
 assert standard.get("authority") == "propose-only"
 assert schema.get("$id") == "https://wellmanifest.com/schemas/gui-dsl/v1"
 assert page_schema.get("$id") == "https://wellmanifest.com/schemas/gui-page/v1"
+assert registry_frontend_schema.get("$id") == "https://wellmanifest.com/schemas/gui-registry-frontend/v1"
+assert registry_frontend_schema["properties"]["authority"]["const"] == "propose-only"
+assert registry_frontend_schema["properties"]["grants_execution_authority"]["const"] is False
 assert example.get("schema") == "wellmanifest.gui/dsl/v1"
 assert example.get("placement", {}).get("adopt") == "wellmanifest/gui"
 
@@ -71,6 +76,9 @@ assert "action-surface-parity" in principle_ids
 assert "interaction-capability-truth" in principle_ids
 assert "runtime-provenance-visible" in principle_ids
 assert "observation-currency" in principle_ids
+assert "registry-driven-components" in principle_ids
+assert "declarative-jsonl-cascade" in principle_ids
+assert "explicit-visual-parity" in principle_ids
 assert "view-switch-create-last" not in principle_ids
 
 profiles = standard.get("page_profiles") or {}
